@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NASTÉ — женская студия движения в Санкт-Петербурге. Растяжка, пилатес, хореография и функциональные тренировки.">
+  <title>NASTÉ — пространство женского движения</title>
+  <style>
+    :root{
+      --milk:#f7f5f2; --white:#fff; --ink:#34343a; --muted:#777780;
+      --pink:#e8a9bc; --pink-dark:#bd718d; --line:#e7e2e1; --soft:#f0e9e9;
+      --shadow:0 18px 55px rgba(65,49,56,.09); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--milk);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,242,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,226,225,.8)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-family:Georgia,serif;font-size:30px;letter-spacing:5px;font-weight:600}
+    .logo small{display:block;font:9px Arial,sans-serif;letter-spacing:3px;text-align:center;margin-top:-5px}
+    .links{display:flex;gap:27px;font-size:13px;color:#55545b}
+    .links a:hover{color:var(--pink-dark)}
+    .nav-cta,.btn{border:0;border-radius:999px;background:var(--ink);color:white;padding:13px 22px;cursor:pointer;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--pink-dark);transform:translateY(-2px)}
+    .menu-btn{display:none;border:0;background:none;font-size:25px}
+    .hero{padding:42px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:48px;align-items:center}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--pink-dark);font-weight:bold}
+    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.12}
+    h1{font-size:clamp(48px,6vw,78px);margin:18px 0}
+    h1 em{color:var(--pink-dark);font-weight:400}
+    .lead{max-width:470px;color:#686770;font-size:17px}
+    .hero-actions{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}
+    .btn.light{background:transparent;color:var(--ink);border:1px solid #cfc8c8}
+    .btn.light:hover{background:var(--white)}
+    .hero-note{font-size:12px;color:var(--muted);margin-top:24px}
+    .hero-photo{height:570px;position:relative;border-radius:190px 190px 24px 24px;overflow:hidden;box-shadow:var(--shadow);background:#ddd}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo-tag{position:absolute;bottom:22px;left:22px;background:rgba(255,255,255,.9);padding:13px 18px;border-radius:14px;font-size:12px;letter-spacing:.5px}
+    section{padding:78px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    .section-head h2{font-size:clamp(34px,4vw,48px);margin:9px 0 0}
+    .section-head p{max-width:390px;color:var(--muted);margin:0}
+    .about{background:#eeebea}
+    .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
+    .about-img{height:470px;border-radius:var(--radius);overflow:hidden}
+    .about-img img{width:100%;height:100%;object-fit:cover}
+    .about-copy h2{font-size:46px;margin:10px 0 22px}
+    .about-copy p{color:#62616a}
+    .credentials{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .about-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+    .about-gallery img{width:100%;height:175px;object-fit:cover;border-radius:14px;display:block}
+    .credential{background:white;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:12px}
+    .credential strong{display:block;font:22px Georgia,serif;color:var(--pink-dark)}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .service{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+    .service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .service img{width:100%;height:185px;object-fit:cover;display:block}
+    .service-body{padding:19px}
+    .service h3{font-size:23px;margin:0 0 9px}
+    .service p{font-size:13px;color:var(--muted);margin:0}
+    .service .more{display:inline-block;margin-top:16px;font-size:12px;color:var(--pink-dark);font-weight:bold}
+    .banner{background:#dedadd;position:relative;overflow:hidden}
+    .banner-inner{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .banner h2{font-size:clamp(36px,4vw,54px);margin:12px 0}
+    .banner p{color:#5f5b62;max-width:470px}
+    .banner img{width:100%;height:340px;object-fit:cover;border-radius:20px}
+    .prices{background:#f0e9e9}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price-card{background:white;border-radius:20px;padding:26px;border:1px solid #e8dddd}
+    .price-card.featured{border:2px solid var(--pink-dark);transform:translateY(-8px)}
+    .price-card h3{font-size:25px;margin:0 0 8px}
+    .price{font:34px Georgia,serif;margin:18px 0 5px}
+    .price-card p,.price-card li{font-size:13px;color:var(--muted)}
+    .price-card ul{padding-left:18px;min-height:75px}
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+    .stars{color:#c98ba0;letter-spacing:3px}
+    .review p{font:17px Georgia,serif;color:#57545b}
+    .review small{color:var(--muted)}
+    .gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+    .gallery img:first-child{grid-row:span 2}
+    .booking{background:#eeebea}
+    .booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+    .booking h2{font-size:48px;margin:10px 0}
+    .contact-line{margin:20px 0;color:#66636b}
+    .contact-line strong{display:block;color:var(--ink);font-size:18px}
+    form{background:white;padding:28px;border-radius:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{font-size:12px;color:#686770;display:block}
+    input,select,textarea{width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ddd6d8;border-radius:11px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--pink-dark);box-shadow:0 0 0 3px rgba(189,113,141,.12)}
+    .full{grid-column:1/-1}
+    textarea{min-height:95px;resize:vertical}
+    .form-note{font-size:11px;color:var(--muted);grid-column:1/-1;margin:0}
+    .form-status{grid-column:1/-1;font-size:13px;color:#8b4e68;min-height:20px}
+    footer{background:#35343a;color:#f8f5f3;padding:35px 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-logo{font:27px Georgia,serif;letter-spacing:4px}
+    footer p,footer a{font-size:12px;color:#d0cbd0}
+    .social-placeholder{display:flex;gap:15px}
+    .social-placeholder span{border:1px solid #77717a;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:11px}
+    .disclaimer{font-size:10px;color:#a8a2a9;margin-top:20px}
+    @media(max-width:900px){
+      .links{gap:14px}.cards{grid-template-columns:repeat(2,1fr)}
+      .hero-grid{gap:25px}.hero-photo{height:490px}
+      .price-grid,.reviews{grid-template-columns:1fr 1fr}
+      .price-card.featured{transform:none}
+    }
+    @media(max-width:650px){
+      .wrap{width:min(100% - 30px,520px)}
+      .nav{height:68px}.menu-btn{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--milk);padding:20px 25px;flex-direction:column;border-bottom:1px solid var(--line)}
+      .links.open{display:flex}.nav-cta{display:none}
+      .hero{padding:25px 0 50px}.hero-grid,.about-grid,.banner-inner,.booking-grid{grid-template-columns:1fr}
+      .hero-photo{height:390px;grid-row:1;border-radius:130px 130px 20px 20px}
+      h1{font-size:51px}.lead{font-size:15px}
+      section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:14px}
+      .about-img{height:330px}.about-copy h2{font-size:39px}
+      .about-gallery img{height:145px}
+      .cards{gap:12px}.service img{height:145px}.service-body{padding:14px}.service h3{font-size:19px}
+      .price-grid,.reviews{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 150px 150px}
+      .gallery img:first-child{grid-row:span 2}
+      form{grid-template-columns:1fr;padding:20px}.full{grid-column:auto}
+      .booking h2{font-size:40px}
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="logo" href="#home">NASTÉ<small>MOVEMENT STUDIO</small></a>
+    <button class="menu-btn" aria-label="Открыть меню" id="menuBtn">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">О студии</a><a href="#directions">Направления</a><a href="#prices">Цены</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav-cta" href="#booking">Записаться</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Пространство женского движения · Санкт-Петербург</div>
+        <h1>Сила быть<br><em>собой.</em></h1>
+        <p class="lead">NASTÉ — уютная студия, где движение становится заботой о себе. Растяжка, пилатес, хореография и тренировки для сильного, гибкого и свободного тела.</p>
+        <div class="hero-actions"><a class="btn" href="#booking">Выбрать тренировку</a><a class="btn light" href="#directions">Наши направления</a></div>
+        <p class="hero-note">Небольшие группы до 8 человек · Внимание к каждой участнице</p>
+      </div>
+      <div class="hero-photo">
+        <img src="images/nastya-stretch-beach.webp" alt="Анастасия демонстрирует гимнастическую растяжку на берегу моря">
+        <div class="photo-tag">Твоё тело. Твой темп. Твоя история.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-img"><img src="images/nastya-portrait.webp" alt="Анастасия Мирошник, основательница студии NASTÉ"></div>
+      <div class="about-copy">
+        <div class="eyebrow">Знакомство</div>
+        <h2>Привет, я Анастасия.</h2>
+        <p>Я Мирошник Анастасия — основательница NASTÉ и тренер. Гимнастика стала важной частью моей жизни: я имею первый взрослый разряд по эстетической гимнастике и второй взрослый разряд по художественной гимнастике.</p>
+        <p>У меня есть опыт работы с девушками, и я знаю, как важно создать атмосферу, в которой не нужно сравнивать себя с другими или стесняться своего уровня подготовки. Я хочу, чтобы каждая чувствовала себя свободно, а тренировки помогали становиться сильнее, сохраняя женственность и нежность.</p>
+        <div class="credentials">
+          <div class="credential"><strong>I взрослый</strong>Эстетическая гимнастика</div>
+          <div class="credential"><strong>II взрослый</strong>Художественная гимнастика</div>
+        </div>
+        <div class="about-gallery" aria-label="Анастасия: личные фотографии">
+          <img src="images/nastya-stretch-beach.webp" alt="Анастасия на тренировке по растяжке">
+          <img src="images/nastya-split-beach.webp" alt="Анастасия демонстрирует шпагат">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="directions">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Найди своё движение</div><h2>Направления</h2></div><p>Разные форматы тренировок — одна общая цель: лучше чувствовать своё тело и получать удовольствие от движения.</p></div>
+      <div class="cards">
+        <article class="service"><img src="images/direction-stretch.webp" alt="Занятие по профессиональной растяжке в студии"><div class="service-body"><h3>Профессиональная растяжка</h3><p>Развитие гибкости, мобильности и постепенная работа над шпагатами.</p><a class="more" href="#booking">Записаться →</a></div></article>
+        <article class="service"><img src="images/direction-strength.webp" alt="Функциональная силовая тренировка с гантелями"><div class="service-body"><h3>Сильное тело</h3><p>Функциональные и силовые занятия для выносливости и тонуса мышц.</p><a class="more" href="#booking">Записаться →</a></div></article>
+        <article class="service"><img src="images/direction-choreography.webp" alt="Групповое занятие по хореографии"><div class="service-body"><h3>Хореография</h3><p>Пластика, координация, осанка и выразительность движений.</p><a class="more" href="#booking">Записаться →</a></div></article>
+        <article class="service"><img src="images/direction-pilates.webp" alt="Занятие по пилатесу в студии"><div class="service-body"><h3>Пилатес</h3><p>Контроль движений, мышцы кора, баланс и осознанная работа с телом.</p><a class="more" href="#booking">Записаться →</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap banner-inner">
+      <div><div class="eyebrow">Забота на каждом этапе</div><h2>Возвращение к движению — бережно.</h2><p>В студии также планируется направление комплексного восстановления после родов. Занятия такого формата проводятся с учётом рекомендаций врача и при участии специалиста с профильной подготовкой.</p><a class="btn" href="#booking">Узнать о программе</a></div>
+      <img src="images/nastya-stretch-beach.webp" alt="Спокойная тренировка">
+    </div>
+  </section>
+
+  <section class="prices" id="prices">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Выбери свой ритм</div><h2>Абонементы и цены</h2></div><p>Ориентировочная стоимость для учебного макета. Финальные условия можно будет изменить.</p></div>
+      <div class="price-grid">
+        <article class="price-card"><h3>Первое знакомство</h3><p>Пробное групповое занятие</p><div class="price">700 ₽</div><ul><li>Знакомство с тренером</li><li>Подбор подходящего направления</li></ul><a class="btn" href="#booking">Записаться</a></article>
+        <article class="price-card featured"><h3>4 занятия</h3><p>Абонемент на месяц</p><div class="price">3 600 ₽</div><ul><li>4 групповые тренировки</li><li>Группа до 8 человек</li><li>Поддержка тренера</li></ul><a class="btn" href="#booking">Выбрать</a></article>
+        <article class="price-card"><h3>8 занятий</h3><p>Абонемент на месяц</p><div class="price">6 400 ₽</div><ul><li>8 групповых тренировок</li><li>Группа до 8 человек</li><li>Регулярная практика</li></ul><a class="btn" href="#booking">Выбрать</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Тёплые слова</div><h2>Отзывы</h2></div><p>Ниже — демонстрационные тексты для макета. Перед публикацией замените их настоящими отзывами клиенток.</p></div>
+      <div class="reviews">
+        <article class="review"><div class="stars">★★★★★</div><p>«Мне нравится, что здесь можно заниматься в своём темпе. Нет сравнения с другими — только поддержка и внимание».</p><small>Алина · демонстрационный отзыв</small></article>
+        <article class="review"><div class="stars">★★★★★</div><p>«После занятий чувствую себя сильнее и свободнее. Особенно люблю сочетание растяжки и функциональной нагрузки».</p><small>Виктория · демонстрационный отзыв</small></article>
+        <article class="review"><div class="stars">★★★★★</div><p>«Очень уютная атмосфера и комфортные небольшие группы. На тренировку хочется возвращаться».</p><small>Полина · демонстрационный отзыв</small></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">Атмосфера NASTÉ</div><h2>Пространство движения</h2></div><p>Свет, зеркала, мягкая подсветка и всё необходимое для комфортной тренировки.</p></div>
+      <div class="gallery">
+        <img src="images/nastya-stretch-beach.webp" alt="Тренировка на коврике">
+        <img src="images/nastya-portrait.webp" alt="Гимнастическая подготовка и гибкость">
+        <img src="images/gymnastics-team.webp" alt="Команда по эстетической гимнастике">
+        <img src="images/direction-stretch.webp" alt="Занятие по профессиональной растяжке в студии">
+        <img src="images/nastya-split-beach.webp" alt="Анастасия выполняет упражнение на гибкость">
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="contacts">
+    <div class="wrap booking-grid">
+      <div>
+        <div class="eyebrow">Будем знакомы</div><h2>Твоя первая тренировка начинается здесь.</h2>
+        <p>Оставь заявку — мы свяжемся с тобой, поможем выбрать направление и подобрать удобное время.</p>
+        <div class="contact-line">Основатель студии<strong>Анастасия Мирошник</strong></div>
+        <div class="contact-line">Телефон<strong><a href="tel:+79094226037">+7 (909) 422-60-37</a></strong></div>
+        <div class="contact-line">Адрес<strong>Санкт-Петербург, Петроградский район, ул. Нежная, 18</strong><small>Учебный адрес, указан для демонстрации проекта.</small></div>
+      </div>
+      <div id="booking">
+        <form id="bookingForm">
+          <label>Имя<input name="name" required minlength="2" placeholder="Как к вам обращаться"></label>
+          <label>Телефон<input name="phone" type="tel" required placeholder="+7 (___) ___-__-__"></label>
+          <label>Email<input name="email" type="email" required placeholder="name@example.com"></label>
+          <label>Направление<select name="direction" required><option value="">Выберите занятие</option><option>Профессиональная растяжка</option><option>Сильное тело</option><option>Хореография</option><option>Пилатес</option><option>Восстановление после родов</option></select></label>
+          <label>Удобное время<select name="time" required><option value="">Выберите время</option><option>Утро (09:00–12:00)</option><option>День (12:00–17:00)</option><option>Вечер (17:00–21:00)</option></select></label>
+          <label>Желаемая дата<input name="date" type="date"></label>
+          <label class="full">Комментарий<textarea name="message" placeholder="Расскажите о своём опыте или задайте вопрос"></textarea></label>
+          <button class="btn full" type="submit">Отправить заявку</button>
+          <p class="form-note">Демонстрационная форма: данные проверяются в браузере, но пока не отправляются в студию. Для реального приёма заявок нужно подключить почту или сервер.</p>
+          <div class="form-status" id="formStatus" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div><div class="footer-logo">NASTÉ</div><p>Пространство женского движения</p></div>
+      <p>© 2026 NASTÉ Movement Studio. Все права защищены.</p>
+      <a href="tel:+79094226037">+7 (909) 422-60-37</a>
+    </div>
+    <div class="disclaimer">Учебный проект. Название, адрес, цены и отзывы используются в демонстрационных целях. В проект добавлены фотографии, предоставленные основательницей. Адрес, цены и отзывы используются в демонстрационных целях.</div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const form = document.getElementById('bookingForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const email = form.elements.email.value.trim();
+    if (!email.includes('@')) {
+      status.textContent = 'Пожалуйста, проверьте email: в адресе должен быть символ @.';
+      form.elements.email.focus();
+      return;
+    }
+    status.textContent = 'Спасибо! Форма заполнена корректно. Для отправки заявки подключите обработчик формы.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
